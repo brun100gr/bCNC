@@ -13,10 +13,6 @@ VTTY3="/tmp/ttyV3"
 pkill socat
 
 # Definizione porte virtuali
-VTTY0="/tmp/ttyV0"
-VTTY1="/tmp/ttyV1"
-VTTY2="/tmp/ttyV2"
-VTTY3="/tmp/ttyV3"
 
 # Lancia socat solo se le porte non esistono già
 SOCAT_PIDS=""
@@ -77,8 +73,8 @@ docker run -it --rm \
     -e DISPLAY="$DISPLAY" \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v $HOME/.Xauthority:/root/.Xauthority:ro \
-    -v ~/bCNC:/home/cncuser/.bCNC \
-    -v ~/projects:/home/cncuser/projects \
+    -v ./bCNC:/home/cncuser/.bCNC \
+    -v ./projects:/home/cncuser/projects \
     -v /dev/pts:/dev/pts \
     bcnc bash -c "echo 'Use this serial port inside bCNC: $REAL_PTY0' && exec python3 -m bCNC"
 
